@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-success">Contact</h2>
+    <p>Butuh bantuan? Silakan hubungi tim kami melalui email atau formulir berikut.</p>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Nama</label>
+                    <input class="form-control" type="text" placeholder="Nama Anda" disabled>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" type="email" placeholder="Email Anda" disabled>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Pesan</label>
+                    <textarea class="form-control" rows="4" placeholder="Tulis pesan..." disabled></textarea>
+                </div>
+                <button class="btn btn-success" type="button" disabled>Kirim</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

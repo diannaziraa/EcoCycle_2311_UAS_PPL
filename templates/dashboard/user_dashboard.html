@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-hero p-4 rounded-4 shadow-sm mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+        <div>
+            <p class="text-uppercase text-success mb-2">Selamat datang kembali</p>
+            <h1 class="display-6 mb-2">Halo, {{ user.get_full_name }}</h1>
+            <p class="text-muted mb-3">Lihat ringkasan aktivitas transaksi sampah Anda dan lanjutkan dengan pengajuan baru.</p>
+            <a class="btn btn-success btn-lg me-2" href="{% url 'waste:transaction_add' %}">Ajukan Transaksi</a>
+            <a class="btn btn-outline-primary btn-lg" href="{% url 'waste:transactions_user' %}">Riwayat Transaksi</a>
+        </div>
+        <div class="dashboard-hero-card bg-white rounded-4 p-4 shadow-sm">
+            <p class="small text-uppercase text-success mb-3">Status akun</p>
+            <h5 class="mb-2">{{ user.role|default:'User'|capfirst }}</h5>
+            <p class="text-muted mb-0">Akses mudah untuk mengelola transaksi dan melihat perkembangan sampah yang Anda serahkan.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-uppercase text-success small mb-2">Total Transaksi</p>
+                <h3 class="mb-3">{{ total_transactions }}</h3>
+                <p class="text-muted mb-0">Semua permintaan sampah yang sudah Anda ajukan.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-uppercase text-warning small mb-2">Menunggu</p>
+                <h3 class="mb-3">{{ pending_transactions }}</h3>
+                <p class="text-muted mb-0">Transaksi yang masih menunggu konfirmasi mitra.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card dashboard-card shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-uppercase text-success small mb-2">Selesai</p>
+                <h3 class="mb-3">{{ completed_transactions }}</h3>
+                <p class="text-muted mb-0">Transaksi yang sudah ditangani oleh mitra.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="card-title mb-0">Transaksi Terbaru</h5>
+                    <a href="{% url 'waste:transactions_user' %}" class="small text-decoration-none">Lihat semua</a>
+                </div>
+                {% if latest_transactions %}
+                    <div class="list-group list-group-flush">
+                        {% for transaction in latest_transactions %}
+                            <div class="list-group-item px-0 py-3 border-0 mb-2 rounded-4 shadow-sm card-eco">
+                                <div class="d-flex justify-content-between align-items-start gap-3">
+                                    <div>
+                                        <h6 class="mb-1">{{ transaction.title }}</h6>
+                                        <p class="mb-1 small text-muted">Kategori: {{ transaction.category.name }}</p>
+                                        <p class="mb-0 small">Berat: {{ transaction.weight_kg }} kg · Status: <strong>{{ transaction.get_status_display }}</strong></p>
+                                    </div>
+                                    <span class="badge bg-success align-self-start">{{ transaction.status|capfirst }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mb-0">Belum ada transaksi. Silakan ajukan transaksi baru.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Ringkasan Berat</h5>
+                <p class="display-6 text-success mb-3">{{ total_weight }} kg</p>
+                <p class="text-muted">Total berat transaksi sampah Anda hingga saat ini.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

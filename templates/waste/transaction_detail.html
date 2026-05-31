@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-success">{{ transaction.title }}</h2>
+    <dl class="row mt-4">
+        <dt class="col-sm-3">Kategori</dt>
+        <dd class="col-sm-9">{{ transaction.category.name }}</dd>
+
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">{{ transaction.get_status_display }}</dd>
+
+        <dt class="col-sm-3">Bobot</dt>
+        <dd class="col-sm-9">{{ transaction.weight_kg }} kg</dd>
+
+        <dt class="col-sm-3">Alamat Penjemputan</dt>
+        <dd class="col-sm-9">{{ transaction.pickup_address }}</dd>
+    </dl>
+</div>
+{% endblock %}

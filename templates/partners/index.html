@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-success">Mitra Daur Ulang</h2>
+    <div class="row mt-4">
+        {% for partner in partners %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5><a class="text-success" href="{% url 'partners:detail' partner.pk %}">{{ partner.company_name }}</a></h5>
+                        <p>{{ partner.description }}</p>
+                        <p class="text-muted small">{{ partner.city }}</p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 alert alert-warning">Belum ada mitra terdaftar.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

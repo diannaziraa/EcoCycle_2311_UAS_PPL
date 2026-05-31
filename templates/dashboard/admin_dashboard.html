@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-success">Dashboard Admin</h2>
+    <p>Halo {{ user.get_full_name }}, kelola data, artikel, kategori, dan transaksi di halaman admin.</p>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Panel Admin</h5>
+            <p class="card-text">Gunakan Django Admin untuk CRUD penuh atau lanjutkan ke fitur dashboard custom.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

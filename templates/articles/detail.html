@@ -1,0 +1,192 @@
+```html id="ghhslq"
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-5 bg-light min-vh-100">
+
+    <div class="container">
+
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a
+                href="{% url 'articles:index' %}"
+                class="btn btn-outline-success rounded-pill px-4"
+            >
+                ← Kembali ke Artikel
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="bg-white rounded-4 shadow-sm overflow-hidden mb-5">
+
+            <!-- Image -->
+            <div class="article-hero-image">
+
+                {% if article.image %}
+                    <img
+                        src="{{ article.image.url }}"
+                        alt="{{ article.title }}"
+                        class="w-100"
+                    >
+                {% else %}
+                    <img
+                        src="{% static 'images/article-placeholder.svg' %}"
+                        alt="Placeholder"
+                        class="w-100"
+                    >
+                {% endif %}
+
+            </div>
+
+            <!-- Content -->
+            <div class="p-4 p-lg-5">
+
+                <!-- Badge -->
+                <span class="badge bg-success px-3 py-2 rounded-pill mb-3">
+                    ♻️ Artikel Edukasi
+                </span>
+
+                <!-- Title -->
+                <h1 class="fw-bold text-success mb-3">
+                    {{ article.title }}
+                </h1>
+
+                <!-- Meta -->
+                <div class="d-flex flex-wrap gap-3 text-muted small mb-4">
+
+                    <span>
+                        📅 {{ article.published_at|date:'d F Y' }}
+                    </span>
+
+                    {% if article.author %}
+                        <span>
+                            👤 {{ article.author.get_full_name|default:article.author.username }}
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <!-- Excerpt -->
+                {% if article.excerpt %}
+                    <p class="lead text-secondary mb-0">
+                        {{ article.excerpt }}
+                    </p>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="row">
+
+            <!-- Article -->
+            <div class="col-lg-8">
+
+                <div class="bg-white rounded-4 shadow-sm p-4 p-lg-5 mb-4">
+
+                    <div class="article-content">
+                        {{ article.content|linebreaks }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+
+                <!-- Source -->
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+
+                    <h5 class="fw-bold text-success mb-3">
+                        📚 Sumber Artikel
+                    </h5>
+
+                    {% if article.source_url %}
+                        <a
+                            href="{{ article.source_url }}"
+                            target="_blank"
+                            class="text-decoration-none"
+                        >
+                            {{ article.source_name|default:"Lihat Sumber Artikel" }}
+                        </a>
+                    {% else %}
+                        <p class="text-muted mb-0">
+                            Tidak ada sumber eksternal.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+                <!-- Summary -->
+                {% if article.summary %}
+                    <div class="bg-white rounded-4 shadow-sm p-4">
+
+                        <h5 class="fw-bold text-success mb-3">
+                            📝 Ringkasan
+                        </h5>
+
+                        <p class="text-secondary mb-0">
+                            {{ article.summary }}
+                        </p>
+
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.article-hero-image img {
+    height: 420px;
+    object-fit: cover;
+}
+
+.article-content {
+    line-height: 1.9;
+    font-size: 1.05rem;
+    color: #444;
+}
+
+.article-content p {
+    margin-bottom: 1.5rem;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+    color: #198754;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.article-content img {
+    max-width: 100%;
+    border-radius: 16px;
+    margin: 1.5rem 0;
+}
+
+.article-content blockquote {
+    border-left: 4px solid #198754;
+    padding-left: 1rem;
+    color: #666;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .article-hero-image img {
+        height: 250px;
+    }
+
+    .article-content {
+        font-size: 1rem;
+    }
+}
+</style>
+
+{% endblock %}
+```

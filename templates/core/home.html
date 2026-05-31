@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero-section py-5 rounded-5 shadow-sm overflow-hidden">
+    <div class="row gx-5 align-items-center">
+        <div class="col-xl-6 col-lg-7">
+            <div class="hero-copy pe-lg-5">
+                <span class="badge bg-success mb-4">EcoCycle - Solusi Sampah Rumah Tangga</span>
+                <h1 class="display-4 fw-bold mb-4">Ubah Sampah Rumah Tangga Jadi Nilai Ekonomi</h1>
+                <p class="lead text-secondary mb-4">Sistem yang memudahkan Anda menjual sampah, menjadwalkan penjemputan, dan terhubung dengan mitra daur ulang terpercaya.</p>
+                <div class="d-flex gap-3 flex-wrap mb-5">
+                    <a href="{% url 'accounts:register' %}" class="btn btn-success btn-lg px-5">Daftar Sekarang</a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline-success btn-lg px-5">Masuk</a>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="home-stat-card bg-white rounded-4 shadow-sm p-4 text-center">
+                            <h3 class="mb-1 text-success">500+</h3>
+                            <p class="mb-0 text-muted">Transaksi</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="home-stat-card bg-white rounded-4 shadow-sm p-4 text-center">
+                            <h3 class="mb-1 text-success">120</h3>
+                            <p class="mb-0 text-muted">Mitra Aktif</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="home-stat-card bg-white rounded-4 shadow-sm p-4 text-center">
+                            <h3 class="mb-1 text-success">85%</h3>
+                            <p class="mb-0 text-muted">Sampah Terolah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6 col-lg-5 mt-4 mt-lg-0">
+            <div class="hero-image-wrapper rounded-5 overflow-hidden shadow-lg">
+                <img src="{% static 'images/home-hero.jpg' %}" alt="Ilustrasi Daur Ulang" class="img-fluid home-hero-image" onerror="this.onerror=null; this.src='{% static 'images/home-hero.svg' %}';" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Kenapa Pilih EcoCycle</h2>
+        <p class="text-muted">Platform ini memudahkan penjual sampah rumah tangga, mitra daur ulang, dan admin dalam satu ekosistem.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6 col-xl-4">
+            <div class="card feature-card shadow-sm border-0 h-100">
+                <div class="card-body p-5">
+                    <div class="feature-icon mb-4">♻️</div>
+                    <h5 class="card-title mb-3">Mudah & Terpercaya</h5>
+                    <p class="card-text">Aplikasi berbasis web dengan alur jelas untuk user, mitra, dan admin.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="card feature-card shadow-sm border-0 h-100">
+                <div class="card-body p-5">
+                    <div class="feature-icon mb-4">📦</div>
+                    <h5 class="card-title mb-3">Upload Foto Sampah</h5>
+                    <p class="card-text">Unggah foto bahan sampah dan pilih kategori untuk penjemputan.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-4">
+            <div class="card feature-card shadow-sm border-0 h-100">
+                <div class="card-body p-5">
+                    <div class="feature-icon mb-4">📊</div>
+                    <h5 class="card-title mb-3">Statistik Impact</h5>
+                    <p class="card-text">Pantau transaksi, mitra aktif, dan dampak lingkungan di dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Fitur Utama</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5>Register & Login</h5>
+                    <p class="text-muted">Akses cepat untuk pengguna, mitra, dan admin.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5>Dashboard Role</h5>
+                    <p class="text-muted">Dashboard user, mitra, dan admin terpisah.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5>Permintaan Penjemputan</h5>
+                    <p class="text-muted">User dapat mengajukan dan memantau status penjemputan.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5>Mitra Daur Ulang</h5>
+                    <p class="text-muted">Mitra dapat melihat permintaan dan update status transaksi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Statistik Aplikasi</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm p-4">
+                <h3 class="text-success">120+</h3>
+                <p class="text-muted mb-0">Total Pengguna</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm p-4">
+                <h3 class="text-success">85</h3>
+                <p class="text-muted mb-0">Transaksi Berhasil</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card shadow-sm p-4">
+                <h3 class="text-success">15</h3>
+                <p class="text-muted mb-0">Mitra Aktif</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="text-center mb-5">
+        <h2 class="section-title">Sumber Edukasi</h2>
+        <p class="text-muted">Baca artikel terbaru untuk meningkatkan kesadaran pengelolaan sampah.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Cara Memilah Sampah</h5>
+                    <p class="card-text">Pelajari teknik memilah sampah rumah tangga agar bisa dimanfaatkan kembali.</p>
+                    <a href="{% url 'articles:index' %}" class="stretched-link text-success">Lihat artikel</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Keuntungan Daur Ulang</h5>
+                    <p class="card-text">Temukan manfaat ekonomi dan lingkungan dari daur ulang sampah.</p>
+                    <a href="{% url 'articles:index' %}" class="stretched-link text-success">Lihat artikel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h2 class="section-title">Ingin Bergabung sebagai Mitra?</h2>
+            <p class="text-muted">Mitra dapat mengelola permintaan penjemputan dan memperluas jaringan bisnis daur ulang.</p>
+            <a href="{% url 'accounts:register' %}" class="btn btn-success">Daftar Mitra</a>
+        </div>
+        <div class="col-lg-6 mt-4 mt-lg-0">
+            <div class="card shadow-sm border-0 p-4">
+                <h5>Contact</h5>
+                <p class="text-muted">Hubungi kami untuk pendaftaran mitra dan pertanyaan lainnya.</p>
+                <p><strong>Email:</strong> info@sampahmarketplace.com</p>
+                <p><strong>Telepon:</strong> 0812-3456-7890</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

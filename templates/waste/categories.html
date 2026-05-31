@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-success">Kategori Sampah</h2>
+    {% if user.is_authenticated and (user.is_superuser or user.role == 'admin') %}
+        <div class="mb-4">
+            <a class="btn btn-success" href="{% url 'waste:category_add' %}">Tambah Kategori</a>
+        </div>
+    {% endif %}
+    <div class="row mt-4">
+        {% for category in categories %}
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>{{ category.name }}</h5>
+                        <p>{{ category.description }}</p>
+                        <p class="text-muted small">Slug: {{ category.slug }} | Status: {% if category.is_active %}Aktif{% else %}Nonaktif{% endif %}</p>
+                        {% if user.is_authenticated and (user.is_superuser or user.role == 'admin') %}
+                            <div class="mt-3">
+                                <a class="btn btn-sm btn-outline-primary" href="{% url 'waste:category_edit' category.pk %}">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger ms-2" href="{% url 'waste:category_delete' category.pk %}">Hapus</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 alert alert-warning">Belum ada kategori sampah.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

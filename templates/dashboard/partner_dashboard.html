@@ -1,0 +1,221 @@
+```html
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="py-4">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-success">
+            Dashboard Mitra Daur Ulang ♻️
+        </h2>
+
+        <p class="text-muted mb-0">
+            Halo <strong>{{ user.get_full_name }}</strong>,
+            selamat datang kembali di panel mitra EcoCycle.
+        </p>
+    </div>
+
+    <!-- Statistik -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Permintaan -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-1">
+                                Total Permintaan
+                            </p>
+
+                            <h3 class="fw-bold text-success">
+                                24
+                            </h3>
+                        </div>
+
+                        <div
+                            class="bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 60px; height: 60px; font-size: 1.5rem;"
+                        >
+                            📦
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Diproses -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-1">
+                                Sedang Diproses
+                            </p>
+
+                            <h3 class="fw-bold text-warning">
+                                12
+                            </h3>
+                        </div>
+
+                        <div
+                            class="bg-warning bg-opacity-10 text-warning rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 60px; height: 60px; font-size: 1.5rem;"
+                        >
+                            🚚
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Selesai -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-1">
+                                Transaksi Selesai
+                            </p>
+
+                            <h3 class="fw-bold text-primary">
+                                18
+                            </h3>
+                        </div>
+
+                        <div
+                            class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 60px; height: 60px; font-size: 1.5rem;"
+                        >
+                            ✅
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Aktivitas -->
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h4 class="fw-bold text-success mb-1">
+                        Aktivitas Mitra
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Kelola permintaan penjemputan dan pantau transaksi pengguna.
+                    </p>
+                </div>
+
+                <a
+                    href="{% url 'waste:transactions_partner' %}"
+                    class="btn btn-success rounded-pill px-4"
+                >
+                    Lihat Transaksi
+                </a>
+
+            </div>
+
+            <!-- Tabel -->
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Pengguna</th>
+                            <th>Jenis Sampah</th>
+                            <th>Berat</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Ahmad Rizki</td>
+                            <td>Botol Plastik</td>
+                            <td>5 Kg</td>
+
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    Diproses
+                                </span>
+                            </td>
+
+                            <td>28 Mei 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>Siti Rahma</td>
+                            <td>Kardus</td>
+                            <td>8 Kg</td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    Selesai
+                                </span>
+                            </td>
+
+                            <td>27 Mei 2026</td>
+                        </tr>
+
+                        <tr>
+                            <td>Budi Santoso</td>
+                            <td>Kaleng Aluminium</td>
+                            <td>3 Kg</td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    Dijemput
+                                </span>
+                            </td>
+
+                            <td>26 Mei 2026</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

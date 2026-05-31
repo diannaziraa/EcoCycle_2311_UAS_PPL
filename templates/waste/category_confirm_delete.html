@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h2 class="text-danger">Hapus Kategori Sampah</h2>
+            <p>Anda akan menghapus kategori <strong>{{ object.name }}</strong>. Tindakan ini tidak dapat dibatalkan.</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Hapus</button>
+                <a class="btn btn-secondary ms-2" href="{% url 'waste:categories' %}">Batal</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

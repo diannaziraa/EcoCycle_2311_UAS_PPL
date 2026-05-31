@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-success">{% if object %}Edit{% else %}Ajukan{% endif %} Transaksi Sampah</h2>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <button class="btn btn-success">Simpan</button>
+                <a class="btn btn-secondary ms-2" href="{% url 'waste:transactions' %}">Batal</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

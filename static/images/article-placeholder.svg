@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="placeholderTitle placeholderDesc">
+  <title id="placeholderTitle">Placeholder Artikel</title>
+  <desc id="placeholderDesc">Ilustrasi placeholder untuk artikel tanpa gambar khusus.</desc>
+  <rect width="600" height="360" rx="24" fill="#eff7ee"/>
+  <rect x="40" y="40" width="220" height="220" rx="20" fill="#d7efd4"/>
+  <rect x="290" y="60" width="250" height="28" rx="14" fill="#c5e7c1"/>
+  <rect x="290" y="110" width="180" height="20" rx="10" fill="#c5e7c1"/>
+  <rect x="290" y="150" width="240" height="20" rx="10" fill="#c5e7c1"/>
+  <rect x="290" y="190" width="210" height="20" rx="10" fill="#c5e7c1"/>
+</svg>
